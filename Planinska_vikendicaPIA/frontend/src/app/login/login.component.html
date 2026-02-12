@@ -1,0 +1,90 @@
+<div class="login-page-wrapper">
+
+  <div class="main-content">
+    <h1>Dobrodošli u Planinske Vikendice</h1>
+
+    <div *ngIf="statistika" style="margin-bottom: 20px;">
+      <h2>Opšte informacije</h2>
+      <ul>
+        <li>Ukupno vikendica u ponudi: <strong>{{statistika.ukupanBrojVikendica}}</strong></li>
+        <li>Registrovanih vlasnika: <strong>{{statistika.ukupanBrojVlasnika}}</strong></li>
+        <li>Registrovanih turista: <strong>{{statistika.ukupanBrojTurista}}</strong></li>
+        <li>Nove rezervacije (24h): <strong>{{statistika.rez24h}}</strong></li>
+        <li>Nove rezervacije (7 dana): <strong>{{statistika.rez7d}}</strong></li>
+        <li>Nove rezervacije (30 dana): <strong>{{statistika.rez30d}}</strong></li>
+      </ul>
+    </div>
+
+    <hr>
+
+    <h2>Pregled vikendica</h2>
+
+    <div class="search-form">
+      <label>Naziv: </label>
+      <input type="text" [(ngModel)]="pretragaNaziv">
+
+      <label>Mesto: </label>
+      <input type="text" [(ngModel)]="pretragaMesto">
+
+      <button (click)="primeniPretragu()">Pretraži</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th (click)="promeniSortiranje('naziv')" style="cursor: pointer;">
+            Naziv
+            <span *ngIf="sortColumn === 'naziv'">{{ sortOrder === 'asc' ? '▲' : '▼' }}</span>
+          </th>
+          <th (click)="promeniSortiranje('mesto')" style="cursor: pointer;">
+            Mesto
+            <span *ngIf="sortColumn === 'mesto'">{{ sortOrder === 'asc' ? '▲' : '▼' }}</span>
+          </th>
+          <th>Cena (Leto)</th>
+          <th>Cena (Zima)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngIf="vikendice.length === 0">
+          <td colspan="4">Nema vikendica koje odgovaraju pretrazi.</td>
+        </tr>
+        <tr *ngFor="let v of vikendice">
+          <td>{{v.naziv}}</td>
+          <td>{{v.mesto}}</td>
+          <td>{{v.cene.leto}} €</td>
+          <td>{{v.cene.zima}} €</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+  <div class="login-sidebar">
+    <h2>Prijava (Turista / Vlasnik)</h2>
+
+    <form #loginForm="ngForm">
+      <table>
+        <tr>
+          <td>Korisničko ime:</td>
+          <td><input type="text" name="korisnicko_ime" [(ngModel)]="korisnicko_ime" required></td>
+        </tr>
+        <tr>
+          <td>Lozinka:</td>
+          <td><input type="password" name="lozinka" [(ngModel)]="lozinka" required></td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <button type="button" (click)="login()" [disabled]="!loginForm.form.valid" style="width: 100%;">Prijavi se</button>
+          </td>
+        </tr>
+      </table>
+    </form>
+
+    <div *ngIf="poruka" class="poruka poruka-error">
+      {{poruka}}
+    </div>
+
+    <a routerLink="/register">Nemate nalog? Registrujte se</a>
+  </div>
+
+</div>

@@ -1,0 +1,65 @@
+<h2>Dodaj Novu Vikendicu</h2>
+<p>Popunite podatke za novu vikendicu.</p>
+
+<form #addForm="ngForm">
+  <table>
+    <tr>
+      <td>Naziv:</td>
+      <td><input type="text" name="naziv" [(ngModel)]="naziv" required></td>
+    </tr>
+    <tr>
+      <td>Mesto:</td>
+      <td><input type="text" name="mesto" [(ngModel)]="mesto" required></td>
+    </tr>
+    <tr>
+      <td>Usluge (odvojene zarezom):</td>
+      <td><textarea name="usluge" [(ngModel)]="usluge"></textarea></td>
+    </tr>
+    <tr>
+      <td>Cena (Leto) €:</td>
+      <td><input type="number" name="cenaLeto" [(ngModel)]="cenaLeto" required></td>
+    </tr>
+    <tr>
+      <td>Cena (Zima) €:</td>
+      <td><input type="number" name="cenaZima" [(ngModel)]="cenaZima" required></td>
+    </tr>
+     <tr>
+      <td>Telefon:</td>
+      <td><input type="text" name="telefon" [(ngModel)]="telefon"></td>
+    </tr>
+    <tr>
+      <td>Koordinate (Lat):</td>
+      <td><input type="number" name="lat" [(ngModel)]="lat"></td>
+    </tr>
+    <tr>
+      <td>Koordinate (Lng):</td>
+      <td><input type="number" name="lng" [(ngModel)]="lng"></td>
+    </tr>
+    <tr>
+      <td>Slike (JPG/PNG, proizvoljan broj):</td>
+      <td>
+        <input type="file" name="slike" (change)="onFileSelected($event)" multiple required>
+      </td>
+      <td>
+        <span *ngIf="slikePoruka" [ngClass]="{
+         'text-success': slikeValidne,
+         'text-error': !slikeValidne
+          }">
+         {{slikePoruka}}
+       </span>
+      </td>
+    </tr>
+     <tr>
+      <td colspan="2">
+        <button type="button" (click)="dodajVikendicu()" [disabled]="!addForm.form.valid || !slikeValidne">Dodaj Vikendicu</button>
+      </td>
+    </tr>
+  </table>
+</form>
+
+<div *ngIf="poruka" class="poruka" [ngClass]="{
+    'poruka-error': porukaBoja === 'red',
+    'poruka-success': porukaBoja === 'green'
+  }">
+   {{poruka}}
+</div>

@@ -1,0 +1,107 @@
+<div *ngIf="vikendica; else ucitavanje">
+  <h2>Detalji vikendice: {{vikendica.naziv}}</h2>
+  <p><strong>Mesto:</strong> {{vikendica.mesto}}</p>
+  <p><strong>Telefon:</strong> {{vikendica.telefon}}</p>
+  <p><strong>Usluge:</strong> {{vikendica.usluge}}</p>
+
+  <strong>Cenovnik:</strong>
+  <ul>
+    <li>Letnji period (Maj-Avg): {{vikendica.cene.leto}} € / noć</li>
+    <li>Zimski period (Ostalo): {{vikendica.cene.zima}} € / noć</li>
+  </ul>
+
+  <strong>Galerija:</strong>
+  <div style="display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; border: 1px solid #ccc; padding: 10px;">
+    <img *ngFor="let slika of vikendica.slike"
+         [src]="backendUrl + slika"
+         alt="Slika vikendice" height="150">
+    <span *ngIf="vikendica.slike.length === 0">Vlasnik nije dodao slike.</span>
+  </div>
+
+  <hr>
+  <h3>Zakaži iznajmljivanje</h3>
+
+  <div *ngIf="trenutniKorak === 1">
+    <h4>Korak 1 od 2: Izbor termina i gostiju</h4>
+    <form #korak1Form="ngForm">
+      <table>
+        <tr>
+          <td>Datum početka:</td>
+          <td>
+            <input type="date" name="datum_od" [(ngModel)]="datum_od" required>
+            (Ulazak od 14:00h)
+          </td>
+        </tr>
+         <tr>
+          <td>Datum kraja:</td>
+          <td>
+            <input type="date" name="datum_do" [(ngModel)]="datum_do" required>
+            (Izlazak do 10:00h)
+          </td>
+        </tr>
+         <tr>
+          <td>Broj odraslih:</td>
+          <td><input type="number" name="broj_odraslih" [(ngModel)]="broj_odraslih" min="1" required></td>
+        </tr>
+         <tr>
+          <td>Broj dece:</td>
+          <td><input type="number" name="broj_dece" [(ngModel)]="broj_dece" min="0" required></td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <button type="button" (click)="idiNaKorak2()" [disabled]="!korak1Form.form.valid">Dalje</button>
+          </td>
+        </tr>
+      </table>
+    </form>
+  </div>
+
+  <div *ngIf="trenutniKorak === 2">
+    <h4>Korak 2 od 2: Potvrda i plaćanje</h4>
+
+    <strong>Pregled unetih podataka:</strong>
+    <ul>
+      <li>Vikendica: <strong>{{vikendica.naziv}}</strong></li>
+      <li>Datum od: <strong>{{datum_od | date:'dd.MM.yyyy'}}</strong></li>
+      <li>Datum do: <strong>{{datum_do | date:'dd.MM.yyyy'}}</strong></li>
+      <li>Broj noćenja: <strong>{{broj_nocenja}}</strong></li>
+      <li>Gosti: <strong>{{broj_odraslih}} odraslih, {{broj_dece}} dece</strong></li>
+      <li>UKUPNA CENA: <strong>{{proproracunata_cena}} €</strong></li>
+    </ul>
+
+    <form #korak2Form="ngForm">
+       <table>
+         <tr>
+           <td>Broj kartice (već popunjeno):</td>
+           <td><input type="text" name="broj_kreditne_kartice" [(ngModel)]="broj_kreditne_kartice" required></td>
+         </tr>
+          <tr>
+           <td>Dodatni zahtevi (opciono):</td>
+           <td>
+             <textarea name="dodatni_zahtevi" [(ngModel)]="dodatni_zahtevi" maxlength="500" rows="4" cols="50"></textarea>
+           </td>
+         </tr>
+         <tr>
+           <td>
+             <button type="button" (click)="idiNaKorak1()">Nazad</button>
+           </td>
+           <td>
+             <button type="button" (click)="potvrdiRezervaciju()" [disabled]="!korak2Form.form.valid">Potvrdi i Rezerviši</button>
+           </td>
+         </tr>
+       </table>
+    </form>
+  </div>
+
+<div *ngIf="poruka" class="poruka" [ngClass]="{
+    'poruka-error': porukaBoja === 'red',
+    'poruka-success': porukaBoja === 'green'
+  }">
+  {{poruka}}
+</div>
+
+</div>
+
+<ng-template #ucitavanje>
+  <p>Učitavanje detalja o vikendici...</p>
+</ng-template>

@@ -1,0 +1,50 @@
+<h2>Moje Trenutne Rezervacije</h2>
+<p>
+  Prikaz rezervacija koje su u toku ili čekaju odobrenje vlasnika.
+</p>
+
+<div *ngIf="poruka" class="poruka poruka-error">{{poruka}}</div>
+
+<table *ngIf="trenutneRezervacije.length > 0; else nemaRezervacija"
+       border="1" style="width: 100%; border-collapse: collapse;">
+  <thead>
+    <tr>
+      <th>Slika Vikendice</th>
+      <th>Naziv Vikendice</th>
+      <th>Mesto</th>
+      <th>Datum Početka</th>
+      <th>Datum Kraja</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let rez of trenutneRezervacije">
+      <td>
+        <!-- Pozivamo pomocnu funkciju za sliku -->
+        <img [src]="getVikendicaSliku(rez.vikendica)"
+             alt="Slika vikendice" width="100">
+      </td>
+      <td>
+        <!-- Pozivamo pomocnu funkciju za naziv -->
+        {{ getVikendicaNaziv(rez.vikendica) }}
+      </td>
+      <td>
+        <!-- Pozivamo pomocnu funkciju za mesto -->
+        {{ getVikendicaMesto(rez.vikendica) }}
+      </td>
+
+      <td>{{ rez.datum_od | date:'dd.MM.yyyy' }}</td>
+      <td>{{ rez.datum_do | date:'dd.MM.yyyy' }}</td>
+
+      <td [ngClass]="getStatusClass(rez.status)">
+        <strong>{{ rez.status | uppercase }}</strong>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<ng-template #nemaRezervacija>
+  <br>
+  <br>
+  <p>-Trenutno nemate aktivnih rezervacija.</p>
+</ng-template>

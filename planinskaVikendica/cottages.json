@@ -1,0 +1,193 @@
+[{
+  "_id": {
+    "$oid": "68facfeba1f15f6230a106ec"
+  },
+  "naziv": "Zlatni Bor",
+  "mesto": "Zlatibor",
+  "usluge": "WiFi, Parking, Bazen, Sauna",
+  "cene": {
+    "leto": 80,
+    "zima": 110
+  },
+  "telefon": "063111222",
+  "koordinate": {
+    "lat": 43.7282,
+    "lng": 19.7001
+  },
+  "slike": [
+    "cottage_images/ZlatniBor-1761576556797.jpeg",
+    "cottage_images/ZlatniBor-1761576588942.jpg",
+    "cottage_images/ZlatniBor-1761578195418.jpg"
+  ],
+  "vlasnik": {
+    "$oid": "68fa54c4aeda8ad9e795f9ba"
+  },
+  "ocene_i_komentari": [
+    {
+      "ocena": 4,
+      "komentar": "Test komentar 1",
+      "turista_ime": "Tijana",
+      "datum": {
+        "$date": "2025-10-26T00:00:00.000Z"
+      }
+    }
+  ],
+  "poslednje_tri_ocene": [],
+  "blokirana_do": null,
+  "__v": 12
+},
+{
+  "_id": {
+    "$oid": "68facfeba1f15f6230a106ed"
+  },
+  "naziv": "Kopaonicki Mir",
+  "mesto": "Kopaonik",
+  "usluge": "Ski staza, WiFi, Kamin",
+  "cene": {
+    "leto": 60,
+    "zima": 150
+  },
+  "telefon": "064333444",
+  "koordinate": {
+    "lat": 43.2864,
+    "lng": 20.8101
+  },
+  "slike": [
+    "cottage_images/KopaonickiMir-1761565034607.jpg",
+    "cottage_images/KopaonickiMir-1761565034618.jpg"
+  ],
+  "vlasnik": {
+    "$oid": "68fa54c4aeda8ad9e795f9ba"
+  },
+  "ocene_i_komentari": [
+    {
+      "ocena": 5,
+      "komentar": "",
+      "turista_ime": "",
+      "datum": {
+        "$date": "2025-10-26T00:00:00.000Z"
+      }
+    }
+  ],
+  "poslednje_tri_ocene": [],
+  "blokirana_do": null,
+  "__v": 3
+},
+{
+  "_id": {
+    "$oid": "68facfeba1f15f6230a106ee"
+  },
+  "naziv": "Tara Jutro",
+  "mesto": "Tara",
+  "usluge": "Pogled na jezero, Rostilj, WiFi, Bazen",
+  "cene": {
+    "leto": 70,
+    "zima": 90
+  },
+  "telefon": "065555666",
+  "koordinate": {
+    "lat": 43.9069,
+    "lng": 19.3496
+  },
+  "slike": [
+    "cottage_images/TaraJutro-1761490911915.jpg"
+  ],
+  "vlasnik": {
+    "$oid": "68fa54c4aeda8ad9e795f9ba"
+  },
+  "ocene_i_komentari": [],
+  "poslednje_tri_ocene": [],
+  "blokirana_do": null,
+  "__v": 1
+},
+{
+  "_id": {
+    "$oid": "68fd09cb4ea6118578dfb10d"
+  },
+  "naziv": "Brvnara Tara",
+  "mesto": "Tara",
+  "usluge": "Parking, WiFi, Sredjen prilaz reci",
+  "cene": {
+    "leto": 90,
+    "zima": 80
+  },
+  "telefon": "06533469",
+  "koordinate": {
+    "lat": 38.069,
+    "lng": 12.768
+  },
+  "slike": [
+    "cottage_images/BrvnaraTara-1761413579059.jpg"
+  ],
+  "vlasnik": {
+    "$oid": "68fa54c4aeda8ad9e795f9ba"
+  },
+  "ocene_i_komentari": [],
+  "poslednje_tri_ocene": [],
+  "blokirana_do": null,
+  "__v": 1
+},
+{
+  "_id": {
+    "$oid": "68fe395fc3b6d47379c8cac6"
+  },
+  "naziv": "Vihor",
+  "mesto": "Divcibare",
+  "usluge": "Rostilj, spoljasnji djakuzi",
+  "cene": {
+    "leto": 70,
+    "zima": 90
+  },
+  "telefon": "06123456",
+  "koordinate": {
+    "lat": 23.456,
+    "lng": 45.555
+  },
+  "slike": [
+    "cottage_images/Vihor-1761491294998.jpeg",
+    "cottage_images/Vihor-1761580112216.jpg"
+  ],
+  "vlasnik": {
+    "$oid": "68fa54c4aeda8ad9e795f9ba"
+  },
+  "ocene_i_komentari": [],
+  "poslednje_tri_ocene": [],
+  "blokirana_do": null,
+  "__v": 1
+},
+{
+  "_id": {
+    "$oid": "68fe41c8d3b7abc1a26367b5"
+  },
+  "naziv": "Zov planine",
+  "mesto": "Rtanj",
+  "usluge": "WiFi, rostilj",
+  "cene": {
+    "leto": 100,
+    "zima": 90
+  },
+  "telefon": "066785432",
+  "koordinate": {
+    "lat": 87.256,
+    "lng": 48.378
+  },
+  "slike": [
+    "cottage_images/Zovplanine-1761493448364.jpg"
+  ],
+  "vlasnik": {
+    "$oid": "68fe4100d3b7abc1a26367a9"
+  },
+  "ocene_i_komentari": [
+    {
+      "ocena": 3.3,
+      "komentar": "",
+      "turista_ime": "",
+      "datum": {
+        "$date": "2025-10-10T00:00:00.000Z"
+      }
+    }
+  ],
+  "poslednje_tri_ocene": [],
+  "blokirana_do": null,
+  "__v": 0
+}]

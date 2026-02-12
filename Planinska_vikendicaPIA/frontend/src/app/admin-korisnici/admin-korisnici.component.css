@@ -1,0 +1,27 @@
+
+.form-container {
+  border: 2px solid #007bff;
+  padding: 15px;
+  margin-bottom: 20px;
+  background-color: #f8f9fa;
+}
+
+.form-container table {
+  width: 100%;
+}
+
+.form-container td {
+  padding: 5px;
+}
+
+/* Stilizuj deaktivirane korisnike u tabeli */
+tr.deaktiviran {
+  opacity: 0.6;
+  background-color: #f2f2f2;
+  text-decoration: line-through;
+}
+
+table button {
+  margin-right: 5px;
+  margin-top: 5px;
+}

@@ -1,0 +1,90 @@
+[{
+  "_id": {
+    "$oid": "68f8b5fb9d691c0282e347bb"
+  },
+  "korisnicko_ime": "nikolinab",
+  "lozinka": "$2b$10$PYyZLNUStLBXhfcD7T2FwOGhb7gNEFBpogf58ePX0e1i8XD90rCWi",
+  "ime": "Nikolina",
+  "prezime": "Bogdanovic",
+  "pol": "Z",
+  "adresa": "Lizinska 22",
+  "kontakt_telefon": "0113456789",
+  "email": "nikolinab@gmail.com",
+  "profilna_slika": "profile_images/default.png",
+  "broj_kreditne_kartice": "4556123456789031",
+  "tip": "turista",
+  "status": "odbijen",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68fe3b66c3b6d47379c8cada"
+  },
+  "korisnicko_ime": "teo123",
+  "lozinka": "$2b$10$A86nH4S1O/3eMbMsBeccG.DAI1exmIBHkbCTDrlXrPPVuqHrYmSLa",
+  "ime": "Teodor",
+  "prezime": "Jokic",
+  "pol": "M",
+  "adresa": "Krunska 40",
+  "kontakt_telefon": "0649642871",
+  "email": "teodor89@gmail.com",
+  "profilna_slika": "profile_images/default.png",
+  "broj_kreditne_kartice": "5389000768000235",
+  "tip": "vlasnik",
+  "status": "odbijen",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68ff43e93ab005ab3ee07e83"
+  },
+  "korisnicko_ime": "megi123",
+  "lozinka": "$2b$10$9sc2E0Ofv6o9j0wQ6RvKNuXDYDU8S9JJJ9BeyJxjCAZscInCHBGRa",
+  "ime": "Magdalena",
+  "prezime": "Maric",
+  "pol": "Z",
+  "adresa": "Kataniceva 13",
+  "kontakt_telefon": "0649642871",
+  "email": "megim@gmail.com",
+  "profilna_slika": "profile_images/default.png",
+  "broj_kreditne_kartice": "5585678900023400",
+  "tip": "turista",
+  "status": "na_cekanju",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68ff45da3ab005ab3ee07e90"
+  },
+  "korisnicko_ime": "megi1234",
+  "lozinka": "$2b$10$uNSA.Q4uE.h6qqlaTbzypOw01DgjIi3QxEvZkMpkwhhMzq53V00ty",
+  "ime": "Magdalena",
+  "prezime": "Maric",
+  "pol": "Z",
+  "adresa": "Kataniceva 13",
+  "kontakt_telefon": "0649642871",
+  "email": "megica@gmail.com",
+  "profilna_slika": "profile_images/default.png",
+  "broj_kreditne_kartice": "5585678900023400",
+  "tip": "turista",
+  "status": "odbijen",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68ff6af03ab005ab3ee07f5f"
+  },
+  "korisnicko_ime": "mara123",
+  "lozinka": "$2b$10$FRu7WsxWt0DfpIs5ZPr.duTMTM/mZATe6o1XFdohec0OuNdWRrC0S",
+  "ime": "Marija",
+  "prezime": "Vidic",
+  "pol": "Z",
+  "adresa": "Milesevska 12",
+  "kontakt_telefon": "065787765",
+  "email": "marav@gmail.com",
+  "profilna_slika": "profile_images/default.png",
+  "broj_kreditne_kartice": "5123456700087983",
+  "tip": "turista",
+  "status": "na_cekanju",
+  "__v": 0
+}]

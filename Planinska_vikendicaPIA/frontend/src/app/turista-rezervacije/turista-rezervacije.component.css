@@ -1,0 +1,9 @@
+.status-potvrdjena {
+  color: green;
+  font-weight: bold;
+}
+
+.status-neobradjena {
+  color: #f0ad4e;
+  font-weight: bold;
+}

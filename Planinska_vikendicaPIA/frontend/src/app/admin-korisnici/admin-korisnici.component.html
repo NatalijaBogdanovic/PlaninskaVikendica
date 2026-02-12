@@ -1,0 +1,180 @@
+<h2>Administracija Korisnika</h2>
+<hr>
+
+<div *ngIf="poruka" class="poruka" [ngClass]="{
+    'poruka-error': porukaBoja === 'red',
+    'poruka-success': porukaBoja === 'green'
+  }">
+  {{poruka}}
+</div>
+
+<button (click)="otvoriFormuZaDodavanje()" *ngIf="!prikaziFormuZaDodavanje">
+  Dodaj Novog Korisnika
+</button>
+
+<div *ngIf="prikaziFormuZaDodavanje" class="form-container">
+  <h3>Dodavanje Novog Korisnika</h3>
+  <form #addForm="ngForm">
+    <table>
+      <tr>
+        <td>Korisničko ime:</td>
+        <td><input type="text" [(ngModel)]="novKorisnik.korisnicko_ime" name="add_kor_ime" required></td>
+      </tr>
+      <tr>
+        <td>Lozinka:</td>
+        <td>
+          <input type="password" [(ngModel)]="novaLozinka" name="add_lozinka" (input)="proveriLozinku()" required>
+          <span *ngIf="lozinkaPoruka" [style.color]="lozinkaValidna ? 'green' : 'red'">{{lozinkaPoruka}}</span>
+        </td>
+      </tr>
+      <tr>
+        <td>Ime:</td>
+        <td><input type="text" [(ngModel)]="novKorisnik.ime" name="add_ime" required></td>
+      </tr>
+      <tr>
+        <td>Prezime:</td>
+        <td><input type="text" [(ngModel)]="novKorisnik.prezime" name="add_prezime" required></td>
+      </tr>
+      <tr>
+        <td>Email:</td>
+        <td><input type="email" [(ngModel)]="novKorisnik.email" name="add_email" required></td>
+      </tr>
+      <tr>
+        <td>Adresa:</td>
+        <td><input type="text" [(ngModel)]="novKorisnik.adresa" name="add_adresa" required></td>
+      </tr>
+      <tr>
+        <td>Telefon:</td>
+        <td><input type="text" [(ngModel)]="novKorisnik.kontakt_telefon" name="add_tel" required></td>
+      </tr>
+       <tr>
+        <td>Br. Kartice (opciono):</td>
+        <td><input type="text" [(ngModel)]="novKorisnik.broj_kreditne_kartice" name="add_kartica"></td>
+      </tr>
+      <tr>
+        <td>Pol:</td>
+        <td>
+          <select [(ngModel)]="novKorisnik.pol" name="add_pol" required>
+            <option value="M">Muški</option>
+            <option value="Z">Ženski</option>
+          </select>
+        </td>
+      </tr>
+       <tr>
+        <td>Tip:</td>
+        <td>
+          <select [(ngModel)]="novKorisnik.tip" name="add_tip" required>
+            <option value="turista">Turista</option>
+            <option value="vlasnik">Vlasnik</option>
+          </select>
+        </td>
+      </tr>
+       <tr>
+        <td>Slika (opciono):</td>
+        <td><input type="file" id="novaSlikaInput" (change)="onFileSelected($event)"></td>
+      </tr>
+    </table>
+    <button type="button" (click)="dodajKorisnika()" [disabled]="!addForm.form.valid || !lozinkaValidna">Sačuvaj Novog Korisnika</button>
+    <button type="button" (click)="prikaziFormuZaDodavanje = false">Odustani</button>
+  </form>
+</div>
+
+
+<div *ngIf="prikaziFormuZaIzmenu" class="form-container">
+  <h3>Izmena Korisnika: {{korisnikZaIzmenu.korisnicko_ime}}</h3>
+  <form #editForm="ngForm">
+     <table>
+      <tr>
+        <td>Ime:</td>
+        <td><input type="text" [(ngModel)]="korisnikZaIzmenu.ime" name="edit_ime" required></td>
+      </tr>
+      <tr>
+        <td>Prezime:</td>
+        <td><input type="text" [(ngModel)]="korisnikZaIzmenu.prezime" name="edit_prezime" required></td>
+      </tr>
+      <tr>
+        <td>Email:</td>
+        <td><input type="email" [(ngModel)]="korisnikZaIzmenu.email" name="edit_email" required></td>
+      </tr>
+      <tr>
+        <td>Adresa:</td>
+        <td><input type="text" [(ngModel)]="korisnikZaIzmenu.adresa" name="edit_adresa" required></td>
+      </tr>
+      <tr>
+        <td>Telefon:</td>
+        <td><input type="text" [(ngModel)]="korisnikZaIzmenu.kontakt_telefon" name="edit_tel" required></td>
+      </tr>
+      <tr>
+        <td>Tip:</td>
+        <td>
+          <select [(ngModel)]="korisnikZaIzmenu.tip" name="edit_tip" required>
+            <option value="turista">Turista</option>
+            <option value="vlasnik">Vlasnik</option>
+          </select>
+        </td>
+      </tr>
+      <tr>
+        <td>Status:</td>
+        <td>
+          <select [(ngModel)]="korisnikZaIzmenu.status" name="edit_status" required>
+            <option value="aktivan">Aktivan</option>
+            <option value="deaktiviran">Deaktiviran</option>
+          </select>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="2">(Lozinka i slika se ne menjaju ovde vec pri logovanju korisnika)</td>
+      </tr>
+    </table>
+    <button type="button" (click)="azurirajKorisnika()" [disabled]="!editForm.form.valid">Sačuvaj Izmene</button>
+    <button type="button" (click)="prikaziFormuZaIzmenu = false">Odustani</button>
+  </form>
+</div>
+
+
+<hr>
+<h3>Lista Postojećih Korisnika (Turisti i Vlasnici)</h3>
+<table border="1" style="width: 100%; border-collapse: collapse;">
+  <thead>
+    <tr>
+      <th>Slika</th>
+      <th>Korisničko Ime</th>
+      <th>Ime i Prezime</th>
+      <th>Email</th>
+      <th>Tip</th>
+      <th>Status</th>
+      <th>Akcije</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngIf="sviKorisnici.length === 0">
+      <td colspan="7">Nema registrovanih turista ili vlasnika.</td>
+    </tr>
+    <tr *ngFor="let k of sviKorisnici" [class.deaktiviran]="k.status === 'deaktiviran'">
+      <td>
+        <img [src]="backendUrl + k.profilna_slika" alt="Slika" width="50">
+      </td>
+      <td>{{k.korisnicko_ime}}</td>
+      <td>{{k.ime}} {{k.prezime}}</td>
+      <td>{{k.email}}</td>
+      <td>{{k.tip}}</td>
+      <td>
+        <strong>{{k.status | uppercase}}</strong>
+      </td>
+      <td>
+        <button (click)="otvoriFormuZaIzmenu(k)">Izmeni</button>
+
+        <button (click)="promeniStatus(k)"
+                [class.btn-warning]="k.status === 'aktivan'"
+                [class.btn-success]="k.status === 'deaktiviran'">
+          {{ k.status === 'aktivan' ? 'Deaktiviraj' : 'Aktiviraj' }}
+        </button>
+
+        <button (click)="obrisiKorisnika(k)" class="btn-danger">
+          Obriši
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<br>

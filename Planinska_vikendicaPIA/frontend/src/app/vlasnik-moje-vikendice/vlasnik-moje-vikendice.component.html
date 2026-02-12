@@ -1,0 +1,46 @@
+<h2>Moje Vikendice</h2>
+<a routerLink="/vlasnik/dodaj-vikendicu">
+  <button>Dodaj novu vikendicu</button>
+</a>
+<hr>
+
+<div *ngIf="poruka" class="poruka poruka-success">
+  {{poruka}}
+</div>
+
+<table *ngIf="vikendice.length > 0; else nemaVikendica" border="1" style="width: 100%; border-collapse: collapse;">
+  <thead>
+    <tr>
+      <th>Slika (prva)</th>
+      <th>Naziv</th>
+      <th>Mesto</th>
+      <th>Cena (Leto)</th>
+      <th>Cena (Zima)</th>
+      <th>Akcije</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let v of vikendice">
+      <td>
+        <img [src]="backendUrl + v.slike[0]" alt="Slika vikendice" width="100">
+      </td>
+      <td>{{ v.naziv }}</td>
+      <td>{{ v.mesto }}</td>
+      <td>{{ v.cene.leto }} €</td>
+      <td>{{ v.cene.zima }} €</td>
+      <td>
+        <a [routerLink]="['/vlasnik/uredi-vikendicu', v._id]">
+          <button>Uredi</button>
+        </a>
+
+        <button (click)="obrisiVikendicu(v._id)">Obriši</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<ng-template #nemaVikendica>
+  <br>
+  <br>
+  <p>-Trenutno nemate nijednu dodatu vikendicu.</p>
+</ng-template>

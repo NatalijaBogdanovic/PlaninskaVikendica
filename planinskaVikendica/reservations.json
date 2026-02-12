@@ -1,0 +1,235 @@
+[{
+  "_id": {
+    "$oid": "68fad2f6a1f15f6230a106ef"
+  },
+  "vikendica": {
+    "$oid": "68facfeba1f15f6230a106ec"
+  },
+  "turista": {
+    "$oid": "68fa54c5aeda8ad9e795f9be"
+  },
+  "datum_od": {
+    "$date": "2026-01-10T14:00:00.000Z"
+  },
+  "datum_do": {
+    "$date": "2026-01-15T10:00:00.000Z"
+  },
+  "broj_odraslih": 2,
+  "broj_dece": 0,
+  "ukupna_cena": 550,
+  "dodatni_zahtevi": "Dolazimo kasno.",
+  "status": "potvrdjena",
+  "komentar_odbijanja": null,
+  "datum_rezervacije": {
+    "$date": "2025-10-24T01:14:30.402Z"
+  },
+  "ocena_turiste": 0,
+  "komentar_turiste": "",
+  "ostavljen_komentar": false
+},
+{
+  "_id": {
+    "$oid": "68fad2f6a1f15f6230a106f2"
+  },
+  "vikendica": {
+    "$oid": "68facfeba1f15f6230a106ed"
+  },
+  "turista": {
+    "$oid": "68fa54c5aeda8ad9e795f9be"
+  },
+  "datum_od": {
+    "$date": "2025-12-10T14:00:00.000Z"
+  },
+  "datum_do": {
+    "$date": "2025-12-15T10:00:00.000Z"
+  },
+  "broj_odraslih": 1,
+  "broj_dece": 0,
+  "ukupna_cena": 600,
+  "dodatni_zahtevi": "",
+  "status": "potvrdjena",
+  "komentar_odbijanja": null,
+  "datum_rezervacije": {
+    "$date": "2025-09-14T01:14:30.403Z"
+  },
+  "ocena_turiste": 0,
+  "komentar_turiste": "",
+  "ostavljen_komentar": false
+},
+{
+  "_id": {
+    "$oid": "68fad2f6a1f15f6230a106f3"
+  },
+  "vikendica": {
+    "$oid": "68facfeba1f15f6230a106ec"
+  },
+  "turista": {
+    "$oid": "68fa54c5aeda8ad9e795f9be"
+  },
+  "datum_od": {
+    "$date": "2026-04-10T14:00:00.000Z"
+  },
+  "datum_do": {
+    "$date": "2026-04-15T10:00:00.000Z"
+  },
+  "broj_odraslih": 2,
+  "broj_dece": 0,
+  "ukupna_cena": 400,
+  "dodatni_zahtevi": "",
+  "status": "potvrdjena",
+  "komentar_odbijanja": null,
+  "datum_rezervacije": {
+    "$date": "2025-10-24T01:14:30.402Z"
+  },
+  "ocena_turiste": 0,
+  "komentar_turiste": "",
+  "ostavljen_komentar": false
+},
+{
+  "_id": {
+    "$oid": "68fdc9786c00ee6e2cbf4d0f"
+  },
+  "vikendica": {
+    "$oid": "68fd09cb4ea6118578dfb10d"
+  },
+  "turista": {
+    "$oid": "68fa54c5aeda8ad9e795f9be"
+  },
+  "datum_od": {
+    "$date": "2025-10-28T00:00:00.000Z"
+  },
+  "datum_do": {
+    "$date": "2025-10-31T00:00:00.000Z"
+  },
+  "broj_odraslih": 2,
+  "broj_dece": 1,
+  "ukupna_cena": 240,
+  "dodatni_zahtevi": "Molimo da nam obezbedite fen za kosu.",
+  "status": "potvrdjena",
+  "datum_rezervacije": {
+    "$date": "2025-10-26T07:10:48.041Z"
+  },
+  "ocena_turiste": 0,
+  "komentar_turiste": "",
+  "ostavljen_komentar": false,
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68fe075c767b0a7a78e169f3"
+  },
+  "vikendica": {
+    "$oid": "68facfeba1f15f6230a106ed"
+  },
+  "turista": {
+    "$oid": "68fad7c36f9a32626ab99166"
+  },
+  "datum_od": {
+    "$date": "2025-11-20T00:00:00.000Z"
+  },
+  "datum_do": {
+    "$date": "2025-11-22T00:00:00.000Z"
+  },
+  "broj_odraslih": 2,
+  "broj_dece": 0,
+  "ukupna_cena": 300,
+  "dodatni_zahtevi": "",
+  "status": "odbijena",
+  "datum_rezervacije": {
+    "$date": "2025-10-26T11:34:52.644Z"
+  },
+  "ocena_turiste": 0,
+  "komentar_turiste": "",
+  "ostavljen_komentar": false,
+  "__v": 0,
+  "komentar_odbijanja": "Za taj vikend je nayalost vec zakazana jedna proslava. Molimo izaberite neki drugi datum."
+},
+{
+  "_id": {
+    "$oid": "68fe092b767b0a7a78e16a16"
+  },
+  "vikendica": {
+    "$oid": "68facfeba1f15f6230a106ec"
+  },
+  "turista": {
+    "$oid": "68fad7c36f9a32626ab99166"
+  },
+  "datum_od": {
+    "$date": "2025-12-22T00:00:00.000Z"
+  },
+  "datum_do": {
+    "$date": "2025-12-27T00:00:00.000Z"
+  },
+  "broj_odraslih": 2,
+  "broj_dece": 0,
+  "ukupna_cena": 550,
+  "dodatni_zahtevi": "",
+  "status": "neobradjena",
+  "datum_rezervacije": {
+    "$date": "2025-10-26T11:42:35.529Z"
+  },
+  "ocena_turiste": 0,
+  "komentar_turiste": "",
+  "ostavljen_komentar": false,
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68ff6bdf3ab005ab3ee07f70"
+  },
+  "vikendica": {
+    "$oid": "68fe395fc3b6d47379c8cac6"
+  },
+  "turista": {
+    "$oid": "68fad7c36f9a32626ab99166"
+  },
+  "datum_od": {
+    "$date": "2025-10-28T00:00:00.000Z"
+  },
+  "datum_do": {
+    "$date": "2025-10-31T00:00:00.000Z"
+  },
+  "broj_odraslih": 2,
+  "broj_dece": 0,
+  "ukupna_cena": 270,
+  "dodatni_zahtevi": "",
+  "status": "odbijena",
+  "datum_rezervacije": {
+    "$date": "2025-10-27T12:55:59.070Z"
+  },
+  "ocena_turiste": 0,
+  "komentar_turiste": "",
+  "ostavljen_komentar": false,
+  "__v": 0,
+  "komentar_odbijanja": "Tada je vikendica nedostupna iz privatnih razloga."
+},
+{
+  "_id": {
+    "$oid": "68ff8df83ab005ab3ee080a6"
+  },
+  "vikendica": {
+    "$oid": "68facfeba1f15f6230a106ed"
+  },
+  "turista": {
+    "$oid": "68fad7c36f9a32626ab99166"
+  },
+  "datum_od": {
+    "$date": "2025-11-05T00:00:00.000Z"
+  },
+  "datum_do": {
+    "$date": "2025-11-08T00:00:00.000Z"
+  },
+  "broj_odraslih": 2,
+  "broj_dece": 0,
+  "ukupna_cena": 450,
+  "dodatni_zahtevi": "Grejalica i fen",
+  "status": "odbijena",
+  "datum_rezervacije": {
+    "$date": "2025-10-27T15:21:28.310Z"
+  },
+  "ocena_turiste": 0,
+  "komentar_turiste": "",
+  "ostavljen_komentar": false,
+  "__v": 0,
+  "komentar_odbijanja": "Ne radimo tih datuma."
+}]

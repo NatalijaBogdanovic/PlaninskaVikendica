@@ -1,0 +1,55 @@
+<h2>Pretraga Vikendica</h2>
+
+<div>
+  <label>Naziv: </label>
+  <input type="text" [(ngModel)]="pretragaNaziv">
+  &nbsp;
+  <label>Mesto: </label>
+  <input type="text" [(ngModel)]="pretragaMesto">
+  &nbsp;
+  <button (click)="primeniPretragu()">Pretraži</button>
+</div>
+
+<br>
+
+<table border="1" style="width: 100%; border-collapse: collapse;">
+  <thead>
+    <tr>
+      <th>Slika (prva)</th>
+      <th (click)="promeniSortiranje('naziv')" style="cursor: pointer;">
+        Naziv
+        <span *ngIf="sortColumn === 'naziv'">{{ sortOrder === 'asc' ? '▲' : '▼' }}</span>
+      </th>
+      <th (click)="promeniSortiranje('mesto')" style="cursor: pointer;">
+        Mesto
+        <span *ngIf="sortColumn === 'mesto'">{{ sortOrder === 'asc' ? '▲' : '▼' }}</span>
+      </th>
+      <th (click)="promeniSortiranje('prosecnaOcena')" style="cursor: pointer;">
+        Prosečna Ocena
+        <span *ngIf="sortColumn === 'prosecnaOcena'">{{ sortOrder === 'asc' ? '▲' : '▼' }}</span>
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngIf="vikendice.length === 0">
+      <td colspan="4">Nema vikendica koje odgovaraju pretrazi.</td>
+    </tr>
+    <tr *ngFor="let v of vikendice">
+      <td>
+         <img *ngIf="v.slike && v.slike.length > 0"
+              [src]="backendUrl + v.slike[0]"
+              alt="Slika vikendice" width="100">
+      </td>
+      <td>
+        <a [routerLink]="['/turista/vikendica', v._id]">{{v.naziv}}</a>
+      </td>
+      <td>{{v.mesto}}</td>
+      <td style="text-align: center; color: #f0ad4e; font-size: 1.2em;">
+        {{ generisiZvezdice(v.prosecnaOcena) }}
+        <span style="font-size: 0.8em; color: #333;">
+          {{ formatirajOcenu(v.prosecnaOcena) }}
+        </span>
+      </td>
+    </tr>
+  </tbody>
+</table>

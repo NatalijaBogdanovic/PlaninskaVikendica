@@ -1,0 +1,88 @@
+<h2>Dobrodošli, Vlasnik!</h2>
+<p>Ovo je Vaša početna stranica.</p>
+<hr>
+
+<h2>Profilna strana</h2>
+
+<div *ngIf="ulogovanKorisnik">
+
+  <div>
+    <strong>Trenutna slika:</strong><br>
+    <img [src]="backendUrl + ulogovanKorisnik.profilna_slika"
+         alt="Profilna slika"
+         width="150"
+         style="border: 1px solid #ccc; margin-top: 5px;">
+  </div>
+
+  <hr>
+
+  <form #profilForm="ngForm">
+    <table>
+      <tr>
+        <td>Ime:</td>
+        <td><input type="text" name="ime" [(ngModel)]="ime" required></td>
+      </tr>
+      <tr>
+        <td>Prezime:</td>
+        <td><input type="text" name="prezime" [(ngModel)]="prezime" required></td>
+      </tr>
+      <tr>
+        <td>Adresa:</td>
+        <td><input type="text" name="adresa" [(ngModel)]="adresa" required></td>
+      </tr>
+      <tr>
+        <td>Kontakt telefon:</td>
+        <td><input type="text" name="kontakt_telefon" [(ngModel)]="kontakt_telefon" required></td>
+      </tr>
+      <tr>
+        <td>Email:</td>
+        <td><input type="email" name="email" [(ngModel)]="email" required></td>
+      </tr>
+      <tr>
+
+        <td>Broj kreditne kartice:</td>
+        <td>
+          <input type="text" name="broj_kreditne_kartice" [(ngModel)]="broj_kreditne_kartice" (input)="proveriTipKartice()">
+          <img *ngIf="tipKartice === 'visa'" src="assets/images/visa.png" alt="Visa" width="30">
+          <img *ngIf="tipKartice === 'mastercard'" src="assets/images/mastercard.png" alt="MasterCard" width="30">
+          <img *ngIf="tipKartice === 'diners'" src="assets/images/diners.png" alt="Diners" width="30">
+        </td>
+        <td>
+          <span *ngIf="karticaPoruka" class="text-error">
+            {{karticaPoruka}}
+          </span>
+        </td>
+
+      </tr>
+      <tr>
+        <td>Promeni sliku (opciono):</td>
+        <td>
+          <input type="file" id="fileInput" name="profilna_slika" (change)="onFileSelected($event)">
+        </td>
+          <td>
+            <span *ngIf="slikaPoruka" [ngClass]="{
+                'text-success': slikaValidna,
+                'text-error': !slikaValidna
+              }">
+              {{slikaPoruka}}
+            </span>
+          </td>
+      </tr>
+      <tr>
+        <td colspan="2">
+          <button type="button" (click)="azurirajProfil()" [disabled]="!profilForm.form.valid || !slikaValidna || !karticaValidna">
+            Sačuvaj Izmene
+          </button>
+        </td>
+      </tr>
+    </table>
+  </form>
+
+  <div *ngIf="poruka" class="poruka" [ngClass]="{
+      'poruka-error': porukaBoja === 'red',
+      'poruka-success': porukaBoja === 'green'
+    }">
+    {{poruka}}
+  </div>
+
+</div>

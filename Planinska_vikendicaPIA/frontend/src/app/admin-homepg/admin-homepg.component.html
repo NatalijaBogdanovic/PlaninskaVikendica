@@ -1,0 +1,42 @@
+<h2>Admin Panel - Zahtevi za Registraciju</h2>
+<hr>
+
+<div *ngIf="poruka" class="poruka poruka-success">
+  {{poruka}}
+</div>
+
+<div *ngIf="zahtevi.length === 0">
+  Nema novih zahteva za registraciju.
+</div>
+
+<table *ngIf="zahtevi.length > 0" border="1" style="width: 100%; border-collapse: collapse;">
+  <thead>
+    <tr>
+      <th>Slika</th>
+      <th>Korisničko Ime</th>
+      <th>Ime i Prezime</th>
+      <th>Email</th>
+      <th>Adresa</th>
+      <th>Telefon</th>
+      <th>Tip</th>
+      <th>Akcije</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let z of zahtevi">
+      <td>
+        <img [src]="backendUrl + z.profilna_slika" alt="Profilna slika" width="100">
+      </td>
+      <td>{{ z.korisnicko_ime }}</td>
+      <td>{{ z.ime }} {{ z.prezime }}</td>
+      <td>{{ z.email }}</td>
+      <td>{{ z.adresa }}</td>
+      <td>{{ z.kontakt_telefon }}</td>
+      <td>{{ z.tip }}</td>
+      <td>
+        <button (click)="odobriZahtev(z._id)">Odobri</button>
+        <button (click)="odbijZahtev(z._id)">Odbij</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

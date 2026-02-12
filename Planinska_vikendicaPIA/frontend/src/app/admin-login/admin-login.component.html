@@ -1,0 +1,24 @@
+<h2>Prijava (Administrator)</h2>
+<p>Ova stranica nije javno vidljiva.</p>
+
+<form #loginForm="ngForm">
+  <table>
+    <tr>
+      <td>Korisničko ime:</td>
+      <td><input type="text" name="korisnicko_ime" [(ngModel)]="korisnicko_ime" required></td>
+    </tr>
+    <tr>
+      <td>Lozinka:</td>
+      <td><input type="password" name="lozinka" [(ngModel)]="lozinka" required></td>
+    </tr>
+    <tr>
+      <td colspan="2">
+        <button type="button" (click)="login()" [disabled]="!loginForm.form.valid">Prijavi se</button>
+      </td>
+    </tr>
+  </table>
+</form>
+
+<div *ngIf="poruka" class="poruka poruka-error">
+  {{poruka}}
+</div>

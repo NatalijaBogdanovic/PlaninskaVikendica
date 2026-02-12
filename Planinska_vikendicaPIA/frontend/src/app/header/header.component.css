@@ -1,0 +1,130 @@
+header {
+  background-color: #9a7c6b;
+  color: white;
+  padding: 0;
+  border-bottom: 3px solid #311f10;
+}
+
+/* Kontejner za logo i navigaciju */
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px; /* Vracamo padding koji je bio na header-u */
+  width: 100%;
+}
+
+.logo {
+  text-align: left; /* Logo ide levo */
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  font-family: 'Georgia', serif;
+}
+
+header p {
+  margin: 5px 0 0;
+  font-style: italic;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* Razmak izmedju grupe linkova i logout dugmeta */
+}
+
+.nav-links {
+  display: flex;
+  gap: 10px; /* Razmak izmedju samih linkova */
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 1.1rem;
+  padding: 10px 15px;
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+}
+
+.nav-links a:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  text-decoration: none;
+}
+
+/* Ovo istice link stranice na kojoj se trenutno nalazimo */
+.nav-links a.active {
+  background-color: #7F5A58; /* Koristimo tvoju boju */
+  font-weight: bold;
+}
+
+/* Dugme za logout */
+.btn-logout {
+  /* Koristimo stilove slicne globalnom <button> ali sa drugacijom bojom */
+  background-color: #f0ad4e; /* Narandzasta 'warning' boja */
+  color: #333;
+  font-weight: bold;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s ease;
+  margin: 0;
+}
+
+.btn-logout:hover {
+  background-color: #ec971f;
+}
+
+
+/* RESPONSIVE STILOVI ZA HEADER */
+
+@media (max-width: 900px) {
+  /* Koristimo 900px breakpoint jer meniji imaju vise stavki */
+
+  .header-content {
+    flex-direction: column; /* Slazemo logo i meni vertikalno */
+    padding: 15px 20px;
+  }
+
+  .logo {
+    text-align: center;
+    margin-bottom: 15px;
+  }
+
+  nav {
+    flex-direction: column; /* Slazemo i navigaciju vertikalno */
+    width: 100%;
+    gap: 10px;
+  }
+
+  .nav-links {
+    display: flex;
+    flex-direction: column; /* Slazemo linkove vertikalno */
+    align-items: center;
+    width: 100%;
+  }
+
+  .nav-links a {
+    width: 90%;
+    text-align: center;
+    margin-bottom: 5px;
+  }
+
+  .btn-logout {
+    width: 90%;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Postojeci media query - smanjujemo fontove */
+  header h1 {
+    font-size: 1.8rem;
+  }
+  header p {
+    font-size: 0.9rem;
+  }
+}

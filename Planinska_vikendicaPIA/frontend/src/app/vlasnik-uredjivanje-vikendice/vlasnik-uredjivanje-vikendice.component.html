@@ -1,0 +1,107 @@
+<h2>Uredi Vikendicu</h2>
+<p>Ažurirajte podatke za vikendicu: <strong>{{naziv}}</strong></p>
+
+<!-- 1. POSTOJEĆE SLIKE (iz baze) -->
+<strong>Postojeće slike:</strong>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; border: 1px solid #ccc; padding: 10px;">
+
+
+  <div *ngIf="existingImages.length === 0 && newImagesPreview.length === 0" class="text-error">
+    Nema sačuvanih slika. Molimo dodajte nove.
+  </div>
+
+  <!-- Prikaz postojecih slika -->
+  <div *ngFor="let slika of existingImages" class="image-preview-container">
+    <img [src]="backendUrl + slika" alt="Slika" height="100">
+    <!-- dugme "X" -->
+    <button (click)="ukloniPostojecuSliku(slika)" class="btn-delete-icon">
+      X
+    </button>
+  </div>
+</div>
+
+<!-- 2. NOVE SLIKE (pregled pre slanja) -->
+<strong>Nove slike (pregled):</strong>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; border: 1px solid #007bff; padding: 10px;">
+
+  <div *ngIf="newImagesPreview.length === 0" style="color: #555;">
+    Nove slike će biti prikazane ovde.
+  </div>
+
+  <!-- Prikaz novih slika -->
+  <div *ngFor="let slika of newImagesPreview; let i = index" class="image-preview-container">
+    <img [src]="slika.previewUrl" alt="Novi pregled" height="100">
+    <!-- Dugme "X" za nove slike -->
+    <button (click)="ukloniNovuSliku(i)" class="btn-delete-icon">
+      X
+    </button>
+  </div>
+</div>
+
+<hr>
+
+<form #editForm="ngForm">
+  <table>
+    <tr>
+      <td>Dodaj NOVE slike (opciono):</td>
+      <td>
+        <input type="file" name="slike" (change)="onFileSelected($event)" multiple accept="image/jpeg, image/png">
+      </td>
+      <td>
+
+        <span *ngIf="slikePoruka" class="text-info">
+          {{slikePoruka}}
+        </span>
+      </td>
+    </tr>
+
+
+    <tr>
+      <td>Naziv:</td>
+      <td><input type="text" name="naziv" [(ngModel)]="naziv" required></td>
+    </tr>
+    <tr>
+      <td>Mesto:</td>
+      <td><input type="text" name="mesto" [(ngModel)]="mesto" required></td>
+    </tr>
+    <tr>
+      <td>Usluge (odvojene zarezom):</td>
+      <td><textarea name="usluge" [(ngModel)]="usluge"></textarea></td>
+    </tr>
+    <tr>
+      <td>Cena (Leto) €:</td>
+      <td><input type="number" name="cenaLeto" [(ngModel)]="cenaLeto" required></td>
+    </tr>
+    <tr>
+      <td>Cena (Zima) €:</td>
+      <td><input type="number" name="cenaZima" [(ngModel)]="cenaZima" required></td>
+    </tr>
+     <tr>
+      <td>Telefon:</td>
+      <td><input type="text" name="telefon" [(ngModel)]="telefon"></td>
+    </tr>
+    <tr>
+      <td>Koordinate (Lat):</td>
+      <td><input type="number" name="lat" [(ngModel)]="lat"></td>
+    </tr>
+    <tr>
+      <td>Koordinate (Lng):</td>
+      <td><input type="number" name="lng" [(ngModel)]="lng"></td>
+    </tr>
+    <tr>
+      <td colspan="2">
+        <button type="button" (click)="azurirajVikendicu()" [disabled]="!editForm.form.valid">Sačuvaj Izmene</button>
+      </td>
+    </tr>
+  </table>
+</form>
+
+
+<div *ngIf="poruka" class="poruka" [ngClass]="{
+    'poruka-error': porukaBoja === 'red',
+    'poruka-success': porukaBoja === 'green'
+  }">
+  {{poruka}}
+</div>
+<br>
+<a routerLink="/vlasnik/moje-vikendice">Nazad na listu</a>

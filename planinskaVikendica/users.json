@@ -1,0 +1,125 @@
+[{
+  "_id": {
+    "$oid": "68f4ffa59913e72aab858c99"
+  },
+  "korisnicko_ime": "admin",
+  "lozinka": "$2b$10$4J8McNXMBueCmMzOvOQDleq.Gk.vzsczKEdyMhnu4OjT48Ud3HUyS",
+  "ime": "Admin",
+  "prezime": "Adminic",
+  "pol": "M",
+  "adresa": "ETF",
+  "kontakt_telefon": "011123456",
+  "email": "admin@etf.rs",
+  "profilna_slika": "default.png",
+  "broj_kreditne_kartice": "",
+  "tip": "admin",
+  "status": "aktivan"
+},
+{
+  "_id": {
+    "$oid": "68fa54c4aeda8ad9e795f9ba"
+  },
+  "korisnicko_ime": "mare123",
+  "lozinka": "$2b$10$z/FbQNUChF52sosOUCy5J.oDuv7fbjEIuO.ZRTcuikzETZ15QyLgS",
+  "ime": "Marko",
+  "prezime": "Lazic",
+  "pol": "M",
+  "adresa": "Milesevska 11",
+  "kontakt_telefon": "069332388",
+  "email": "markol@gmail.com",
+  "profilna_slika": "profile_images/nepoznato-1761419549682.jpg",
+  "broj_kreditne_kartice": "4556123456789029",
+  "tip": "vlasnik",
+  "status": "aktivan",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68fa54c5aeda8ad9e795f9be"
+  },
+  "korisnicko_ime": "nbogdanovic",
+  "lozinka": "$2b$10$Y7k8k7i98qWJaudtSbZlduCRzui3fG9azCxUCNKz275iTcIw7PGYS",
+  "ime": "Natali",
+  "prezime": "Bogdanovic",
+  "pol": "Z",
+  "adresa": "Sumatovacka 2",
+  "kontakt_telefon": "0112346978",
+  "email": "natalib@gmail.com",
+  "profilna_slika": "profile_images/nepoznato-1761497558341.jpg",
+  "broj_kreditne_kartice": "300123456789031",
+  "tip": "turista",
+  "status": "aktivan",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68fad7c36f9a32626ab99166"
+  },
+  "korisnicko_ime": "tijana123",
+  "lozinka": "$2b$10$DzfETh07TNWX30VCPTzPfOMCod/3c.reQwQyshcjojbKIFJQRnl06",
+  "ime": "Tijana",
+  "prezime": "Malesevic",
+  "pol": "Z",
+  "adresa": "Sremska 2",
+  "kontakt_telefon": "0112343378",
+  "email": "tijanam@gmail.com",
+  "profilna_slika": "profile_images/default.png",
+  "tip": "turista",
+  "status": "aktivan",
+  "__v": 0,
+  "broj_kreditne_kartice": "4916346789049878"
+},
+{
+  "_id": {
+    "$oid": "68fe4100d3b7abc1a26367a9"
+  },
+  "korisnicko_ime": "teodor123",
+  "lozinka": "$2b$10$2/N/4UuKbyKVLknPdiSztevx3duXaW5K6mwi1Inko5eM5NflEB272",
+  "ime": "Teodor",
+  "prezime": "Loncar",
+  "pol": "M",
+  "adresa": "Krunska 40",
+  "kontakt_telefon": "0649642871",
+  "email": "teodor_l@gmail.com",
+  "profilna_slika": "profile_images/default.png",
+  "broj_kreditne_kartice": "5389000768000235",
+  "tip": "vlasnik",
+  "status": "aktivan",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68fe5c939aaec9f811905e5c"
+  },
+  "korisnicko_ime": "laza123",
+  "lozinka": "$2b$10$9qsDJX7GnKHx.VG3Wb.iqO8rIUthGUU8G9I/B55aJuXd3AGVcApsm",
+  "ime": "Lazar",
+  "prezime": "Stanic",
+  "pol": "M",
+  "adresa": "Somborska 21",
+  "kontakt_telefon": "069339245",
+  "email": "lazarstanic@gmail.com",
+  "profilna_slika": "profile_images/default.png",
+  "broj_kreditne_kartice": "",
+  "tip": "turista",
+  "status": "deaktiviran",
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "68ff48163ab005ab3ee07ebf"
+  },
+  "korisnicko_ime": "mina123",
+  "lozinka": "$2b$10$MBQXpR1NoBqzbIbNM49s6O27IUwEnsMcGOG/ix9NiSLHTB3xa6R.y",
+  "ime": "Mina",
+  "prezime": "Maric",
+  "pol": "Z",
+  "adresa": "Kataniceva 13",
+  "kontakt_telefon": "064326789",
+  "email": "minam@gmail.com",
+  "profilna_slika": "profile_images/mina123-1761533809901.jpg",
+  "broj_kreditne_kartice": "5585678900023400",
+  "tip": "turista",
+  "status": "aktivan",
+  "__v": 0
+}]

@@ -1,0 +1,68 @@
+<h2>Neobrađene Rezervacije</h2>
+<p>
+  Prikaz rezervacija koje čekaju na vašu potvrdu ili odbijanje.
+  Sortirane su od najnovijih ka najstarijim.
+</p>
+
+<div *ngIf="poruka" class="poruka" [ngClass]="{
+    'poruka-error': porukaBoja === 'red',
+    'poruka-success': porukaBoja === 'green'
+  }">
+  {{poruka}}
+</div>
+
+<table *ngIf="neobradjeneRezervacije.length > 0; else nemaRezervacija"
+       border="1" style="width: 100%; border-collapse: collapse;">
+  <thead>
+    <tr>
+      <th>Turista</th>
+      <th>Vikendica</th>
+      <th>Termin (Od - Do)</th>
+      <th>Datum Rezervacije</th>
+      <th>Gosti (O/D)</th>
+      <th>Zahtevi</th>
+      <th>Komentar (za odbijanje)</th>
+      <th>Akcije</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let rez of neobradjeneRezervacije">
+      <td>
+        {{ isTuristaObj(rez.turista) ? (rez.turista.ime + ' ' + rez.turista.prezime) : 'N/A' }}
+      </td>
+      <td>
+        {{ isVikendicaObj(rez.vikendica) ? rez.vikendica.naziv : 'N/A' }}
+      </td>
+      <td>
+        {{ rez.datum_od | date:'dd.MM.yyyy' }} - {{ rez.datum_do | date:'dd.MM.yyyy' }}
+      </td>
+      <td>
+        {{ rez.datum_rezervacije | date:'dd.MM.yyyy HH:mm' }}
+      </td>
+      <td>
+        {{rez.broj_odraslih}} / {{rez.broj_dece}}
+      </td>
+      <td>
+        {{rez.dodatni_zahtevi || '-'}}
+      </td>
+      <td>
+        <input type="text"
+               [(ngModel)]="komentariOdbijanja[rez._id]"
+               placeholder="Unesite razlog ako odbijate"
+               style="width: 95%;">
+      </td>
+      <td>
+        <button (click)="potvrdi(rez._id)" style="background-color: #5cb85c; color: white;">
+          Potvrdi
+        </button>
+        <button (click)="odbij(rez._id)" style="background-color: #d9534f; color: white; margin-top: 5px;">
+          Odbij
+        </button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<ng-template #nemaRezervacija>
+  <p>Trenutno nemate nijednu rezervaciju koja čeka na obradu.</p>
+</ng-template>

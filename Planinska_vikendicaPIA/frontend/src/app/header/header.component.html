@@ -1,0 +1,37 @@
+<header>
+  <div class="header-content">
+
+    <div class="logo">
+      <h1>Planinska Vikendica</h1>
+      <p>Projekat iz Programiranja internet aplikacija 2024/25</p>
+    </div>
+
+    <nav *ngIf="ulogovanKorisnik">
+
+      <div [ngSwitch]="ulogovanKorisnik.tip" class="nav-links">
+
+        <ng-container *ngSwitchCase="'admin'">
+          <a routerLink="/admin-homepg" routerLinkActive="active">Zahtevi</a>
+          <a routerLink="/admin-korisnici" routerLinkActive="active">Korisnici</a>
+          <a routerLink="/change-password" routerLinkActive="active">Promeni Lozinku</a>
+        </ng-container>
+
+        <ng-container *ngSwitchCase="'turista'">
+          <a routerLink="/turista/vikendice" routerLinkActive="active">Vikendice</a>
+          <a routerLink="/turista/rezervacije" routerLinkActive="active">Moje Rezervacije</a>
+          <a routerLink="/turista/profil" routerLinkActive="active">Moj Profil</a>
+          <a routerLink="/change-password" routerLinkActive="active">Promeni Lozinku</a>
+        </ng-container>
+
+        <ng-container *ngSwitchCase="'vlasnik'">
+          <a routerLink="/vlasnik/rezervacije" routerLinkActive="active">Rezervacije</a>
+          <a routerLink="/vlasnik/moje-vikendice" routerLinkActive="active">Moje Vikendice</a>
+          <a routerLink="/vlasnik/profil" routerLinkActive="active">Moj Profil</a>
+          <a routerLink="/change-password" routerLinkActive="active">Promeni Lozinku</a>
+        </ng-container>
+      </div>
+
+      <button (click)="logout()" class="btn-logout">Izloguj se</button>
+    </nav>
+  </div>
+</header>
